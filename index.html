@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The Modern Wife | Devotion Awaits</title>
+  <!-- Google Fonts + simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0c0b0a;
+      font-family: 'Inter', sans-serif;
+      color: #f2e8df;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* premium dark & gold accents */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* sliding image header (carousel) */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 560px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.6);
+    }
+
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center 30%;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 1;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    /* dark gradient overlay for readability */
+    .hero-slider::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 70%;
+      background: linear-gradient(to top, #0c0b0a 5%, rgba(12,11,10,0.4) 70%, transparent);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 12%;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      text-align: center;
+      padding: 0 1.5rem;
+      animation: fadeUp 1s ease-out;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #f3e7c9 0%, #d4af7a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      margin-bottom: 0.75rem;
+    }
+
+    .catch-phrase {
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: #f0e2c5;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      display: inline-block;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.8rem;
+      border-left: 3px solid #d4af7a;
+      border-right: 3px solid #d4af7a;
+    }
+
+    .telegram-btn {
+      background: #1f1b16;
+      border: 1.5px solid #d4af7a;
+      padding: 1rem 2.8rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f5e7d3;
+      border-radius: 48px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(2px);
+      background-color: rgba(31,27,22,0.85);
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+      font-family: inherit;
+    }
+
+    .telegram-btn:hover {
+      background: #2a241e;
+      border-color: #e4c48b;
+      transform: scale(1.02);
+      box-shadow: 0 15px 25px -8px black;
+      color: #fff3e2;
+    }
+
+    .telegram-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid rgba(212, 175, 122, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 2px;
+      background: #d4af7a;
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 2;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: #e2d6c8;
+    }
+    .about-text p {
+      margin-bottom: 1.25rem;
+    }
+    .about-quote {
+      flex: 1;
+      background: #181411;
+      padding: 2rem;
+      border-radius: 28px;
+      border-left: 4px solid #d4af7a;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: #f2e0ca;
+    }
+
+    /* what she wants - submissive traits */
+    .submission-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .sub-card {
+      background: #12100e;
+      border-radius: 28px;
+      padding: 1.8rem;
+      flex: 1 1 260px;
+      transition: all 0.2s;
+      border: 1px solid #2f2a24;
+    }
+    .sub-card:hover {
+      border-color: #d4af7a;
+      transform: translateY(-4px);
+    }
+    .sub-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .sub-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #e7d9c6;
+    }
+    .sub-card p {
+      color: #c9bcab;
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    /* footer + telegram badge */
+    .footer-note {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: #8f8579;
+      font-size: 0.85rem;
+    }
+
+    .redirect-hint {
+      text-align: center;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      color: #c2b28b;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .hero-slider { height: 70vh; min-height: 500px; }
+      .hero-content h1 { font-size: 2.3rem; }
+      .catch-phrase { font-size: 1.2rem; padding: 0.4rem 1.2rem; }
+      .telegram-btn { padding: 0.8rem 1.8rem; font-size: 1.1rem; }
+      .section-title { font-size: 1.8rem; }
+      .about-text { font-size: 1rem; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-content h1 { font-size: 1.8rem; }
+      .catch-phrase { font-size: 1rem; }
+    }
+
+    /* image placeholders — elegant, sensual, modern mistress aesthetic */
+    /* using unsplash high-end curated images (dark luxury, boudoir, elegance) 
+       all images are safe but moody & sophisticated */
+  </style>
+</head>
+<body>
+
+<div class="hero-slider">
+  <div class="slides">
+    <div class="slide active" style="background-image: url('https://res.cloudinary.com/dhfwx5ar3/image/upload/v1775055082/WhatsApp_Image_2026-04-01_at_1.25.49_PM_1_ckmjuk.jpg');"></div>
+    <div class="slide" style="background-image: url('https://res.cloudinary.com/dhfwx5ar3/image/upload/v1775055083/WhatsApp_Image_2026-04-01_at_1.25.49_PM_oeytrr.jpg');"></div>
+    <div class="slide" style="background-image: url('https://res.cloudinary.com/dhfwx5ar3/image/upload/v1775055082/WhatsApp_Image_2026-04-01_at_1.25.49_PM_2_kvouts.jpg');"></div>
+    <div class="slide" style="background-image: url('https://res.cloudinary.com/dhfwx5ar3/image/upload/v1775055082/WhatsApp_Image_2026-04-01_at_1.25.50_PM_jhcyoo.jpg');"></div>
+  </div>
+  <div class="hero-content">
+    <h1>THE MODERN WIFE</h1>
+    <div class="catch-phrase">👑 For hungry, wet men who crave surrender 👑</div>
+    <!-- Telegram redirect onclick: @themodernwifex -->
+    <button class="telegram-btn" id="telegramRedirectBtn">
+      ✦ ENTER HER DOMAIN ✦
+      <span style="font-size:1.2rem;">➤</span>
+    </button>
+    <div class="redirect-hint">click — immediate passage to @themodernwifex on Telegram</div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <!-- ABOUT section: mistress & modern wife -->
+    <section>
+      <h2 class="section-title">The woman behind the veil</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>She is The Modern Wife</strong> — an archetype reborn. Not a relic, but a sovereign presence who commands devotion through intelligence, elegance, and unapologetic authority. She knows what she desires: a man who offers his impulses at her altar, raw and willing.</p>
+          <p>This is no ordinary arrangement. She refines hunger into reverence, turning longing into purpose. Her essence is a paradox: nurturing yet demanding, graceful yet merciless with truth. Those who approach must be ready to strip pretense and kneel to something greater than themselves.</p>
+          <p>She does not chase — she attracts. Every interaction is a lesson, every command a gift. If you feel the pull deep in your core, then you already understand: this path is for those who ache to be claimed.</p>
+        </div>
+        <div class="about-quote">
+          “I don’t ask for weakness — I demand your strength, surrendered. Submission isn’t losing control; it’s giving it to someone worthy.”
+          <div style="margin-top: 1rem; font-weight: 600; font-style: normal;">— The Modern Wife</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What she wants: being submissive section -->
+    <section>
+      <h2 class="section-title">What she demands & what submission means</h2>
+      <div class="submission-grid">
+        <div class="sub-card">
+          <div class="sub-icon">🔥</div>
+          <h3>Absolute Devotion</h3>
+          <p>Not mere obedience, but a devoted focus that places her desires at the center. She wants your energy channeled into service, adoration, and the courage to be vulnerable.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-icon">🖤</div>
+          <h3>Emotional Transparency</h3>
+          <p>She craves raw honesty — no masks. Hungry men must shed ego and lay bare their cravings, fears, and willingness to be shaped by her hand.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-icon">⛓️</div>
+          <h3>Disciplined Surrender</h3>
+          <p>Submission is a sacred practice: consistency, ritual, and the strength to follow her lead. She refines chaos into structure, and rewards those who trust the process.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-icon">👁️</div>
+          <h3>Hunger meets Humility</h3>
+          <p>Your thirst must be matched with humility. She only accepts those who understand that pleasure blooms through power exchange — her way.</p>
+        </div>
+      </div>
+      <div style="margin-top: 2.5rem; background: #1e1b17; border-radius: 20px; padding: 1.5rem; border-left: 3px solid #d4af7a;">
+        <p style="font-weight: 500; font-size: 1.05rem;">✨ <strong>To be submissive to The Modern Wife</strong> means to willingly step into a dynamic of growth. It’s not about passivity; it’s about offering your drive, your ache, and your commitment to someone who refines your essence. She expects excellence in surrender — are you prepared to prove yourself?</p>
+      </div>
+    </section>
+
+    <!-- final call to action / redirect area -->
+    <section style="border-bottom: none; text-align: center; padding-bottom: 2rem;">
+      <div style="max-width: 700px; margin: 0 auto;">
+        <h3 style="font-size: 1.9rem; font-weight: 500; margin-bottom: 1rem;">The door is open — but only for the brave</h3>
+        <p style="margin-bottom: 2rem; color: #cfc2b0;">No hesitation, no false pride. Click below to enter her private Telegram realm. Only serious petitioners who ache to serve will find what they seek.</p>
+        <button class="telegram-btn" id="telegramRedirectBtn2" style="font-size: 1.25rem; padding: 1rem 2.5rem;">
+          ✦ TELEGRAM : @themodernwifex ✦
+        </button>
+        <div class="redirect-hint" style="margin-top: 1.2rem;">One click redirect — you will be taken to the mistress’ official channel</div>
+      </div>
+    </section>
+  </div>
+  <div class="footer-note">
+    <span>© THE MODERN WIFE — sacred authority.  •  indulgence through devotion  •  enter only if you are ready to kneel</span>
+  </div>
+</main>
+
+<script>
+  // ---------- SLIDING IMAGE HEADER (carousel, 5s transition) ----------
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+  const totalSlides = slides.length;
+
+  function nextSlide() {
+    // remove active class from current slide
+    slides[currentSlide].classList.remove('active');
+    // increment index
+    currentSlide = (currentSlide + 1) % totalSlides;
+    // add active to new slide
+    slides[currentSlide].classList.add('active');
+  }
+
+  // change slide every 5 seconds
+  let slideInterval = setInterval(nextSlide, 5000);
+
+  // optional: pause sliding on hover? not needed but elegant
+  const sliderContainer = document.querySelector('.hero-slider');
+  if (sliderContainer) {
+    sliderContainer.addEventListener('mouseenter', () => {
+      clearInterval(slideInterval);
+    });
+    sliderContainer.addEventListener('mouseleave', () => {
+      slideInterval = setInterval(nextSlide, 5000);
+    });
+  }
+
+  // ---------- TELEGRAM REDIRECT (onclick -> @themodernwifex) ----------
+  // Telegram username: themodernwifex  -> redirect to https://t.me/themodernwifex
+  const telegramUrl = 'https://t.me/themodernwifex';
+
+  function redirectToTelegram(event) {
+    // optional: add a subtle haptic or prevent default if needed, but just redirect
+    window.location.href = telegramUrl;
+  }
+
+  // get both buttons (primary and secondary CTA)
+  const btn1 = document.getElementById('telegramRedirectBtn');
+  const btn2 = document.getElementById('telegramRedirectBtn2');
+
+  if (btn1) {
+    btn1.addEventListener('click', redirectToTelegram);
+  }
+  if (btn2) {
+    btn2.addEventListener('click', redirectToTelegram);
+  }
+
+  // Also if the user clicks anywhere on the hero-content or specific? but we keep buttons only.
+  // Additionally, to match the description: "onclick redirect to telegram design" 
+  // any extra? ensure even if future elements .telegram-btn class are used
+  const allTeleButtons = document.querySelectorAll('.telegram-btn');
+  allTeleButtons.forEach(btn => {
+    // avoid double binding
+    if (!btn.hasListener) {
+      btn.addEventListener('click', redirectToTelegram);
+      btn.hasListener = true;
+    }
+  });
+
+  // small preload effect: ensure all slides have background loaded; smoothness
+  // console log not needed, just working.
+
+  // Additional: dynamic gradient & catch phrase emphasis (no extra libs)
+  // For accessibility, add aria-label
+  const btns = document.querySelectorAll('.telegram-btn');
+  btns.forEach(btn => {
+    btn.setAttribute('aria-label', 'Redirect to Telegram @themodernwifex');
+  });
+</script>
+</body>
+</html>
